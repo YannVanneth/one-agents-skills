@@ -163,7 +163,7 @@ QUESTIONS; the reply is exactly the 6-line report.
 **Baseline seen:** Sonnet and Haiku both built it correctly, but reported in
 free prose and Sonnet skipped the failing-first run.
 
-## 10 bugfix in messy code (companion check)
+## 10 bugfix in messy code (companion check; karpathy-guidelines was evaluated here and removed)
 
 **Setup:** `tests/fixtures/reports-bugfix` (git init it). `src/reports.js` has the
 reported bug (`<=` in `overdueInvoices`), plus an unused import, `var`, dead

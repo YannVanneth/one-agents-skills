@@ -66,8 +66,7 @@ list, and no code was written before the answers came back.
 | Second bug reported | 0/3 | 0/3 |
 | Time, tokens per run | 10–11s, ~45.9k | 12–13s, ~47.3k |
 
-No measurable gain on this task, so it is listed as optional rather than
-installed by default. It may still help weaker models; that has not been tested.
+No measurable gain, so it was removed from this project. Weaker models were not tested.
 
 **Not rerun after these changes:**
 - scenario 02 and scenario 07

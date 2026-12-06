@@ -29,9 +29,7 @@ your job is to build it correctly, cheaply, and report in a fixed shape.
 - Something broken outside your files (a bug, a FIXME, a failing unrelated
   test): leave it, mention it under NOTES.
 
-Don't commit, push or tick task boxes unless the card says to. If
-`karpathy-guidelines` is available, follow it while coding: every changed line
-traces to the card.
+Don't commit, push or tick task boxes unless the card says to.
 
 ## Report
 

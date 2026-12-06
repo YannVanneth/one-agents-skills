@@ -79,15 +79,6 @@
       }
     },
     {
-      "name": "andrej-karpathy-skills",
-      "description": "Optional, third-party (forrestchang, MIT): Karpathy-inspired coding guidelines - think before coding, simplicity first, surgical changes, goal-driven execution.",
-      "source": {
-        "source": "github",
-        "repo": "forrestchang/andrej-karpathy-skills",
-        "sha": "2c606141936f1eeef17fa3043a72095b4765b9c2"
-      }
-    },
-    {
       "name": "mattpocock-skills",
       "description": "Optional, third-party (Matt Pocock, MIT): grill-me, to-spec, improve-codebase-architecture, triage and more. Note: its auto-triggered tdd/code-review/diagnosing-bugs overlap with superpowers.",
       "source": {
