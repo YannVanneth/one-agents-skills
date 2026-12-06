@@ -51,6 +51,11 @@ The scenarios were rerun on fresh copies, scored with the stricter `score.sh` (i
 
 **Measurement note:** the first lean batch hit a cold harness cache on turn 1. Those 12,731 tokens are recorded as cache reads, as in every other run, and the row's note says so.
 
+**Companion check, Karpathy guidelines (December 2026):** scenario 01 run with
+`karpathy-guidelines` loaded next to this skill scored 5/5. There was no clash:
+the guidelines' "surface assumptions, ask" lined up with the spec's decisions
+list, and no code was written before the answers came back.
+
 **Not rerun after these changes:**
 - scenario 02 and scenario 07
 - the implementer (09), where the only change is "read the listed files in one batch"

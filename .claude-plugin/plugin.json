@@ -16,6 +16,7 @@
   "dependencies": [
     "ponytail",
     "graphify",
+    "andrej-karpathy-skills",
     {
       "name": "superpowers",
       "marketplace": "claude-plugins-official"

@@ -33,7 +33,7 @@ bash install.sh
 ```
 
 Claude Code gets the plugin with all companions. Other agents get the skill plus
-the portable companions (superpowers, ponytail, frontend-design,
+the portable companions (superpowers, ponytail, karpathy-guidelines, frontend-design,
 modern-web-guidance, graphify), pinned to reviewed commits; the script prints how
 to add the two MCP companions (context7, playwright).
 
@@ -81,6 +81,7 @@ matching phase:
 | commit-commands | Anthropic official marketplace | commit, push and PR creation |
 | claude-md-management | Anthropic official marketplace | keeps project conventions in CLAUDE.md |
 | [ponytail](https://github.com/DietrichGebert/ponytail) | this marketplace (pinned commit) | smallest code that satisfies the spec |
+| [andrej-karpathy-skills](https://github.com/forrestchang/andrej-karpathy-skills) | this marketplace (pinned commit) | Karpathy's coding playbook: think before coding, simplicity, surgical changes, verifiable goals |
 | [graphify](https://github.com/Graphify-Labs/graphify) | this marketplace (pinned commit) | codebase knowledge graph for impact analysis |
 
 The official ones come from Anthropic's `claude-plugins-official` marketplace. If

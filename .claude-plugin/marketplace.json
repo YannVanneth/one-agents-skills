@@ -18,6 +18,7 @@
       "dependencies": [
         "ponytail",
         "graphify",
+        "andrej-karpathy-skills",
         {
           "name": "superpowers",
           "marketplace": "claude-plugins-official"
@@ -76,6 +77,15 @@
         "source": "github",
         "repo": "Graphify-Labs/graphify",
         "sha": "0d369afe6710eb9dd22366fcca1ee28024083235"
+      }
+    },
+    {
+      "name": "andrej-karpathy-skills",
+      "description": "Third-party (forrestchang, MIT): Karpathy-inspired coding guidelines - think before coding, simplicity first, surgical changes, goal-driven execution. Installed as a dependency of one-agents-skills.",
+      "source": {
+        "source": "github",
+        "repo": "forrestchang/andrej-karpathy-skills",
+        "sha": "2c606141936f1eeef17fa3043a72095b4765b9c2"
       }
     },
     {

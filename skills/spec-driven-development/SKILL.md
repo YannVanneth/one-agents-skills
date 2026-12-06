@@ -117,6 +117,8 @@ that phase; if not, the steps in this skill and its references are enough.
   every caller, module and data path the change touches before writing plan.md
 - Implement: `ponytail` — decides *how much code* (smallest change that satisfies
   the spec); this skill decides *whether* a spec and confirmation come first
+- Implement and review: `karpathy-guidelines` — keeps each diff surgical (every
+  changed line traces to an AC) and turns tasks into verifiable goals
 - Clarify / exploring ideas: `superpowers:brainstorming`
 - Plan writing: `superpowers:writing-plans`
 - Plan + implement, any third-party library or framework: `context7` — look up the
