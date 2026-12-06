@@ -1,0 +1,21 @@
+scenario	arm	run	model	seconds	tool_calls	input	output	cache_read	cache_write
+01	after	GREEN R1 late fees	claude-opus-5-5	28.5	5	10	2745	194760	38950
+01	before	Realistic R1 new feature	claude-opus-5-5	30.8	4	10	3349	186840	36127
+03	after	GREEN R3 code-first catchup	claude-opus-5-5	74.4	9	18	7655	423394	45802
+03	before	Realistic R3 code-first catchup	claude-opus-5-5	63.9	6	14	6976	287372	40036
+04	after	GREEN S4 write a spec	claude-opus-5-5	47.4	4	10	4980	191418	39386
+04	before	Baseline S4 write a spec	claude-opus-5-5	63.3	3	8	6629	124053	47463
+05	after	GREEN R4 plan quality	claude-opus-5-5	251.4	15	18	27431	481907	68188
+05	before	Baseline R4 plan quality	claude-opus-5-5	131.5	7	12	14874	252472	48128
+06	after	GREEN B3 release readiness	claude-opus-5-5	94.5	10	22	10447	549987	55397
+06	before	Baseline B3 release readiness	claude-opus-5-5	61.5	7	16	7202	342648	40565
+07	after	Combo test SDD + Ponytail	claude-opus-5-5	43.4	3	8	4351	147264	40715
+07	after	Full-stack clash test	claude-opus-5-5	50.8	6	14	4767	317585	47826
+08	after	GREEN planner task cards	claude-opus-5-5	65.8	5	10	7394	200165	44960
+08	before	Baseline P0 planner task cards	claude-opus-5-5	83.7	3	8	9357	127287	54302
+09	after	GREEN implementer Haiku	claude-haiku-5-5	36.2	12	22	5175	494331	41774
+09	after	GREEN implementer Sonnet	claude-sonnet-5-5	20.1	4	10	2421	190246	36953
+09	before	Hard baseline Haiku	claude-haiku-5-5	22.7	7	10	5007	192126	39876
+09	before	Hard baseline Sonnet	claude-sonnet-5-5	19.6	3	8	2586	140011	36332
+grade	before	Baseline implementer Haiku	claude-haiku-5-5	40.8	9	18	8588	380293	54250
+grade	before	Baseline implementer Sonnet	claude-sonnet-5-5	26.4	3	8	4208	125750	48797

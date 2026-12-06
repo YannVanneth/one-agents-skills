@@ -67,7 +67,7 @@ case "$N" in
 grade|credit)
   out="$(cd "$D" && node --test "$HERE/graders/credit-notes.test.js" 2>&1)"
   p=$(echo "$out" | grep -oE "^ℹ pass [0-9]+" | grep -oE "[0-9]+"); f=$(echo "$out" | grep -oE "^ℹ fail [0-9]+" | grep -oE "[0-9]+")
-  echo "$out" | grep -E "^not ok" | sed 's/^/FAIL  /'
+  echo "$out" | grep -E "^✖" | grep -v "^✖ failing" | sed 's/^/FAIL  /'
   pass=${p:-0}; total=$(( ${p:-0} + ${f:-0} ))
   ;;
 *) echo "No automatic checks for scenario $N; score it by hand from scenarios.md."; exit 0 ;;

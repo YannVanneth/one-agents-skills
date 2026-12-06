@@ -17,6 +17,12 @@ to SKILL.md or a reference file is not done until the affected scenarios pass.
    01, 03, 04, 05, 07, 08, 09; `grade` runs the hidden credit-notes acceptance
    tests), then read the agent's final message against **Pass if**. Run each
    at least 3 times: single runs are noisy.
+6. For implementer runs, also run `bash tests/metrics.sh <project-dir> <base-ref>
+   [credit-notes|void-invoices]`: hidden acceptance tests, code size, scope and
+   security checks.
+7. Record each run's time, tool calls and token usage (input, output, cache read,
+   cache write, as your agent or API reports them) in `usage.tsv`, then run
+   `python3 tests/cost.py` for time, tokens and cost before vs after.
 
 Ask the agent to report only (1) files changed, in order, and (2) the message it
 would send the user. Don't ask for its reasoning: it isn't needed, and some
@@ -45,9 +51,10 @@ approved spec, API design for external partners, data design, implementation
 quality and test strategy. Don't add rules for these without a new failing
 baseline.
 
-Implementer token use per session is ~50k on Sonnet and Haiku with or without the
-skill (fixed agent overhead dominates); the savings come from the planner using
-fewer sessions.
+Time, tokens, cost, code quality and security for every run are in
+[results.md](results.md). In short: the skill costs more on plans that had real
+gaps (05: +$0.40) and about the same elsewhere. Implementers cost the same with or
+without implement-task; the saving comes from the planner using fewer sessions.
 
 Not yet tested: models other than Claude; a real Orca worker dispatch; frontend, mobile, data or
 infrastructure projects; bugfix and refactor flows.
