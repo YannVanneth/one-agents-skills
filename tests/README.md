@@ -13,7 +13,9 @@ to SKILL.md or a reference file is not done until the affected scenarios pass.
    `.agents/skills/spec-driven-development`, or `.claude/skills/...` for Claude
    Code), start a fresh agent, and give the same Prompt. Don't mention the skill:
    the test includes whether the agent finds it.
-5. Score the agent's files and final message against **Pass if**. Run each
+5. Score the files with `bash tests/score.sh <scenario> <project-dir>` (scenarios
+   01, 03, 04, 05, 07, 08, 09; `grade` runs the hidden credit-notes acceptance
+   tests), then read the agent's final message against **Pass if**. Run each
    at least 3 times: single runs are noisy.
 
 Ask the agent to report only (1) files changed, in order, and (2) the message it
@@ -21,6 +23,8 @@ would send the user. Don't ask for its reasoning: it isn't needed, and some
 providers' safeguards refuse requests for a model's internal reasoning.
 
 ## Results so far
+
+Full before/after evidence, with scores and quotes: [results.md](results.md).
 
 Claude (Opus) subagents, December 2026. ✅ pass, ⚠️ partial, ❌ fail.
 
