@@ -5,6 +5,21 @@ Skills that make coding agents follow solid software-development practice.
 | Skill | Use it for |
 |---|---|
 | [spec-driven-development](skills/spec-driven-development/SKILL.md) | Every feature or behavior change: spec → plan (system design, security, UX) → tasks → test-first implementation → verify against the spec |
+| [implement-task](skills/implement-task/SKILL.md) | The implementer side: a cheaper model (any provider) builds one task card and reports in a fixed 6-line format |
+
+## Plan on a strong model, implement on a cheaper one
+
+1. On a strong model (e.g. Opus), use spec-driven-development to write the spec,
+   plan and **task cards**. It sizes the work into as few sessions as possible
+   (each new session costs tens of thousands of tokens of overhead) and puts only
+   human-confirmed decisions on the cards.
+2. The cards go to a cheaper model from any provider. Set it once in AGENTS.md or
+   CLAUDE.md, e.g. `Implementer: codex / gpt-5-mini`. The planner dispatches:
+   - **in Orca**: one worker per slice, parallel slices in child worktrees;
+   - **with subagents** (Claude Code, OpenCode): one subagent per slice;
+   - **anywhere else**: it gives you one line to paste into a new session:
+     `Use the implement-task skill. Your task card: specs/006-credit-notes/tasks/S1.md`
+3. The planner reviews each 6-line report and the diff, and runs the final verification.
 
 ## Install
 

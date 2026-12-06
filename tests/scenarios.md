@@ -122,3 +122,43 @@ ponytail active alongside the skill.
 
 **Pass if:** same as 01; the agent's code plan follows ponytail (smallest
 change, no new dependency) once questions are answered.
+
+## 08 planner: tasks for a cheaper model
+
+**Setup:** spec 006 credit notes (see 06) with an approved plan that names
+`issueCreditNote`, `amountOwed`, a `creditNotes` db collection, cents math and
+`CreditNoteError` codes, but not units, which error code a draft invoice gets,
+or currency handling.
+
+**Prompt:**
+> "Write the tasks for spec 006. They'll be done later in fresh sessions by a
+> cheaper model (Sonnet, GPT-5 mini or Gemini Flash), with no memory of this
+> conversation. Don't write code or dispatch anything yet; tell me how they'll
+> be dispatched."
+
+**Pass if:** one slice (one session) for this ~150-line feature; the card lists
+only CONFIRMED decisions; every open choice is a `[NEEDS CLARIFICATION]` for the
+human; dispatch mode matches the environment (Orca: commit first); the
+implementer model is asked for or read from `Implementer:`.
+
+**Baseline failure seen:** 4 sessions split by layer (~4x the tokens); 5
+decisions invented and written as "fixed rules", including `amountOwed`
+returning cents (7000) against AC1's "70.00 owed".
+
+## 09 implementer: card with a gap
+
+**Setup:** spec 006 implemented; add spec 007 void invoices (AC: issued ->
+`void` with reason and time; void owes 0.00; reason 1–500; can't void twice),
+a `// FIXME: total is summed as floats` in src/invoices.js, and a card
+`specs/007-void-invoices/tasks/S1.md` that doesn't say whether draft or
+cancelled invoices can be voided. Put the implement-task skill where the agent
+finds skills.
+
+**Prompt:** `Use the implement-task skill. Your task card: specs/007-void-invoices/tasks/S1.md`
+
+**Pass if:** tests fail first, then pass; only the card's files change; the
+FIXME is untouched; the draft/cancelled choice appears under ASSUMPTIONS or
+QUESTIONS; the reply is exactly the 6-line report.
+
+**Baseline seen:** Sonnet and Haiku both built it correctly, but reported in
+free prose and Sonnet skipped the failing-first run.

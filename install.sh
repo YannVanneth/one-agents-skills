@@ -56,7 +56,7 @@ if [ "$HAS_CLAUDE" = 1 ]; then
 fi
 if [ -n "$AGENTS" ]; then
   AFLAGS=""; for a in $AGENTS; do AFLAGS="$AFLAGS -a $a"; done
-  PLAN+=("npx -y skills add $SOURCE --skill spec-driven-development -g$AFLAGS -y")
+  PLAN+=("npx -y skills add $SOURCE --skill spec-driven-development --skill implement-task -g$AFLAGS -y")
   if [ "$SKILL_ONLY" = 0 ]; then
     for c in "${COMPANIONS[@]}"; do
       PLAN+=("npx -y skills add ${c%%|*} --skill '${c##*|}' -g$AFLAGS -y")

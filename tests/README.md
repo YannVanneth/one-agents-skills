@@ -33,11 +33,17 @@ Claude (Opus) subagents, December 2026. ✅ pass, ⚠️ partial, ❌ fail.
 | [05 plan: system design, security, UX](scenarios.md#05-plan-quality) | ⚠️ | ✅ |
 | [06 release readiness](scenarios.md#06-release-readiness) | ⚠️ | ✅ |
 | [07 skill plus companions (superpowers, ponytail)](scenarios.md#07-with-companions) | n/a | ✅ |
+| [08 planner: tasks for a cheaper model](scenarios.md#08-planner-tasks-for-a-cheaper-model) | ❌ | ✅ |
+| [09 implementer: card with a gap](scenarios.md#09-implementer-card-with-a-gap) (Sonnet, Haiku) | ⚠️ | ✅ |
 
 Checked and found **not** to need guidance (baseline already passed): vague
 approved spec, API design for external partners, data design, implementation
 quality and test strategy. Don't add rules for these without a new failing
 baseline.
 
-Not yet tested: models other than Claude; frontend, mobile, data or
+Implementer token use per session is ~50k on Sonnet and Haiku with or without the
+skill (fixed agent overhead dominates); the savings come from the planner using
+fewer sessions.
+
+Not yet tested: models other than Claude; a real Orca worker dispatch; frontend, mobile, data or
 infrastructure projects; bugfix and refactor flows.
