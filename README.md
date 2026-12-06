@@ -58,6 +58,7 @@ matching phase:
 | [context7](https://github.com/upstash/context7) | Anthropic official marketplace | current library docs while planning and coding |
 | security-guidance | Anthropic official marketplace | security warnings on edits, security review |
 | code-review | Anthropic official marketplace | multi-agent review of the diff |
+| code-simplifier | Anthropic official marketplace | cleans up the changed code after tests pass (Claude Code only: it's a subagent, not a skill) |
 | frontend-design | Anthropic official marketplace | UI design pass |
 | [modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) | Anthropic official marketplace | web best practices, accessibility, performance |
 | playwright | Anthropic official marketplace | end-to-end checks of browser acceptance criteria |

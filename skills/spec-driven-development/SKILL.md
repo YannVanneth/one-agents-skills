@@ -119,6 +119,8 @@ that phase; if not, the steps in this skill and its references are enough.
 - Project conventions you learn (spec folder, test command): record them with
   `claude-md-management` so the next session follows them
 - Implement: `superpowers:test-driven-development`
+- After the tests pass, before review: `code-simplifier` on the files this change
+  touched only, then run the tests again; behavior and the diff's scope stay the same
 - Before claiming done: `superpowers:verification-before-completion`
 - Verify phase, review of the diff: `code-review`; security review: `security-guidance`
   or `security-review`

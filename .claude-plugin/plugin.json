@@ -51,6 +51,10 @@
     {
       "name": "claude-md-management",
       "marketplace": "claude-plugins-official"
+    },
+    {
+      "name": "code-simplifier",
+      "marketplace": "claude-plugins-official"
     }
   ]
 }
