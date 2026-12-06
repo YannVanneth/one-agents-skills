@@ -148,3 +148,7 @@ Details, per-run time, tokens, cost, code quality and security:
 Each skill is written test-first: agents are run on realistic pressure scenarios
 **without** the skill, their failures are recorded, the skill is written to fix
 exactly those failures, and the scenarios are re-run **with** the skill until they pass.
+
+## License
+
+MIT, see [LICENSE.md](LICENSE.md). Companion plugins installed alongside keep their own licenses.
