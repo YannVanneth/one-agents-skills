@@ -33,7 +33,6 @@ done
 COMPANIONS=(
   "obra/superpowers@22f0b463e7a5e579904dd6211a520321035526f7|*"
   "DietrichGebert/ponytail@ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10|ponytail"
-  "forrestchang/andrej-karpathy-skills@2c606141936f1eeef17fa3043a72095b4765b9c2|karpathy-guidelines"
   "anthropics/skills@c82f95bc9d46711013adb11f692bcd915f559ce0|frontend-design"
   "GoogleChrome/modern-web-guidance@9eb7c2884b645e85d6da1731fcaa96f5146f01a6|modern-web-guidance"
   "Graphify-Labs/graphify@0d369afe6710eb9dd22366fcca1ee28024083235|graphify"

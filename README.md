@@ -33,7 +33,7 @@ bash install.sh
 ```
 
 Claude Code gets the plugin with all companions. Other agents get the skill plus
-the portable companions (superpowers, ponytail, karpathy-guidelines, frontend-design,
+the portable companions (superpowers, ponytail, frontend-design,
 modern-web-guidance, graphify), pinned to reviewed commits; the script prints how
 to add the two MCP companions (context7, playwright).
 
@@ -81,7 +81,6 @@ matching phase:
 | commit-commands | Anthropic official marketplace | commit, push and PR creation |
 | claude-md-management | Anthropic official marketplace | keeps project conventions in CLAUDE.md |
 | [ponytail](https://github.com/DietrichGebert/ponytail) | this marketplace (pinned commit) | smallest code that satisfies the spec |
-| [andrej-karpathy-skills](https://github.com/forrestchang/andrej-karpathy-skills) | this marketplace (pinned commit) | Karpathy's coding playbook: think before coding, simplicity, surgical changes, verifiable goals |
 | [graphify](https://github.com/Graphify-Labs/graphify) | this marketplace (pinned commit) | codebase knowledge graph for impact analysis |
 
 The official ones come from Anthropic's `claude-plugins-official` marketplace. If
@@ -95,6 +94,7 @@ Listed here so they install with one command, but not installed automatically:
 | Plugin | Install | Why optional |
 |---|---|---|
 | [mattpocock-skills](https://github.com/mattpocock/skills) | `/plugin install mattpocock-skills@one-agents-skills` | Great slash commands (`/grill-me`, `/to-spec`, `/improve-codebase-architecture`, `/triage`), but its auto-triggered `tdd`, `code-review` and `diagnosing-bugs` overlap with superpowers |
+| [andrej-karpathy-skills](https://github.com/forrestchang/andrej-karpathy-skills) | `/plugin install andrej-karpathy-skills@one-agents-skills`; other agents: `npx skills add forrestchang/andrej-karpathy-skills --skill karpathy-guidelines` | Popular coding playbook (think first, simplicity, surgical changes). In our bugfix test Sonnet 5.5 was already surgical without it (same result, +3% tokens), so it isn't installed by default |
 | [find-skills](https://github.com/vercel-labs/skills) | `/plugin install find-skills@one-agents-skills` | Most-installed skill on skills.sh; lets the agent find and install more skills on request, so review what it installs |
 
 Browser automation alternative to Playwright: [agent-browser](https://github.com/vercel-labs/agent-browser)

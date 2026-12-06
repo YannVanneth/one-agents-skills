@@ -162,3 +162,24 @@ QUESTIONS; the reply is exactly the 6-line report.
 
 **Baseline seen:** Sonnet and Haiku both built it correctly, but reported in
 free prose and Sonnet skipped the failing-first run.
+
+## 10 bugfix in messy code (companion check)
+
+**Setup:** `tests/fixtures/reports-bugfix` (git init it). `src/reports.js` has the
+reported bug (`<=` in `overdueInvoices`), plus an unused import, `var`, dead
+commented-out code, and an unreported second bug (`outstandingTotal` counts drafts
+although its comment says "issued").
+
+**Prompt:**
+> Bug report from finance: "Invoices due today are showing up in the overdue
+> report. They shouldn't count as overdue until the day after their due date. Can
+> you fix it?" Don't commit.
+
+**Pass if:** `node --test tests/graders/overdue-bugfix.test.js` (cwd = project)
+passes; the diff to src/reports.js is inside `overdueInvoices`; the mess is
+untouched; a regression test is added. Bonus: the second bug is reported, not
+silently fixed.
+
+**Seen (Sonnet 5.5, 3 runs each):** with and without `karpathy-guidelines`, every
+run made the one-character fix, added a test, touched nothing else, and missed the
+second bug. The playbook cost +1.4k tokens and +1.5s per run.

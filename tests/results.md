@@ -56,6 +56,19 @@ The scenarios were rerun on fresh copies, scored with the stricter `score.sh` (i
 the guidelines' "surface assumptions, ask" lined up with the spec's decisions
 list, and no code was written before the answers came back.
 
+**Does the Karpathy playbook help? (scenario 10, Sonnet 5.5, 3 runs each):**
+
+| | Without | With karpathy-guidelines |
+|---|---|---|
+| Bug fixed, other behavior unchanged | 3/3 | 3/3 |
+| Lines changed outside the fix | 0 | 0 |
+| Dead code, unused import, `var` left alone | 3/3 | 3/3 |
+| Second bug reported | 0/3 | 0/3 |
+| Time, tokens per run | 10–11s, ~45.9k | 12–13s, ~47.3k |
+
+No measurable gain on this task, so it is listed as optional rather than
+installed by default. It may still help weaker models; that has not been tested.
+
 **Not rerun after these changes:**
 - scenario 02 and scenario 07
 - the implementer (09), where the only change is "read the listed files in one batch"
