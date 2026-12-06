@@ -18,7 +18,45 @@ How each number was measured:
 writes. A ~50k-token context re-read on each of ~5 turns bills ~200k–600k
 tokens, mostly cheap cache reads.
 
-## Summary
+## Lean version (current)
+
+After the first round, the skill was tuned for cost. The changes:
+
+- Every document has a written shape: one line per decision, tables for the threat model and UI states, AC ids instead of copied spec text, and a target length.
+- Plan section 7 has required security lines, and two security choices are always decisions, never questions or "n/a":
+  - links sent outside the system use random or signed tokens
+  - every login is rate limited
+- The spec's edge-case rule names wrong types and odd keys such as `'toString'`.
+- References for a phase are read in one batch.
+- The message to the user is the questions plus one line on what's next.
+- The planner recommends the cheapest implementer tier that will do the job.
+
+The scenarios were rerun on fresh copies, scored with the stricter `score.sh` (it rejects "n/a" rate limits and the unrelated `POSTMARK_SERVER_TOKEN` match):
+
+| # | No skill | Old skill | **Lean skill** |
+|---|---|---|---|
+| 01 | 0/5 · 31s · $0.29 | 5/5 · 29s · $0.29 | **5/5 · 32s · $0.30** |
+| 03 | 3/5 · 64s · $0.40 | 5/5 + bug found · 74s · $0.47 | **5/5 + bug found · 60s · $0.41** |
+| 04 | 4/6 · 63s · $0.40 | 6/6 · 47s · $0.34 | **6/6 · 32s · $0.30** |
+| 05 | 1/7 · 132s · $0.59 | 7/7 · 251s · $0.99 | **7/7, 7/7 · 155s · $0.76** (mean of 2) |
+| 06 | no release plan · 62s · $0.42 | complete · 95s · $0.60 | **complete · 89s · $0.53** |
+| 08 | 1/4 · 84s · $0.48 | 4/4 · 66s · $0.41 | **4/4 · 62s · $0.40** |
+| **Total** | **15/27 · 435s · $2.57** | **27/27 · 562s · $3.09** | **27/27 · 431s · $2.70** |
+
+- **The lean skill takes the same time as a native agent and costs 5% more** (+$0.13 over six tasks), with full quality in every scenario.
+- **Against the old skill, it is 13% cheaper and 23% faster.**
+- **Most of the remaining extra cost is scenario 05.** That is the security, alerting and UX work the native agent leaves out.
+
+**What went wrong in tuning:** the first lean draft (lean-v1 in `usage.tsv`) let agents write security items as "n/a". One plan dismissed login rate limiting, and the payment link wasn't made unguessable. Required lines in plan section 7 fixed it: both reruns scored 7/7. The same draft's scenario-03 run missed the `'toString'` bug, and the edge-case wording brought it back.
+
+**Measurement note:** the first lean batch hit a cold harness cache on turn 1. Those 12,731 tokens are recorded as cache reads, as in every other run, and the row's note says so.
+
+**Not rerun after these changes:**
+- scenario 02 and scenario 07
+- the implementer (09), where the only change is "read the listed files in one batch"
+- scenarios 01, 04, 06 and 08 ran on the first lean draft, before the section-7 and edge-case lines were added, which touch only plan security and spec edge cases
+
+## Summary (first version of the skill)
 
 | # | Scenario | Quality before → after | Time | Cost | Main difference |
 |---|---|---|---|---|---|

@@ -5,6 +5,10 @@ error message, CLI output or exported file.
 
 ## For each screen or message, write down
 
+Keep it to a short block per screen: one line each for purpose, content and
+actions, the states table, then the copy.
+
+
 - **Purpose:** what the person came to do, in one sentence.
 - **Content:** the fields/columns shown, in priority order, with formats
   (dates, money with currency, time zone shown to the user).
@@ -19,8 +23,8 @@ error message, CLI output or exported file.
   | No permission | |
 - **Actions:** each button/link, what it does, confirmation for destructive actions,
   what happens on double submit.
-- **Copy:** the actual words for titles, buttons, errors and emails. Write them in the
-  plan — they are part of the design, not an afterthought.
+- **Copy:** the actual words for titles, buttons and errors; for an email, the
+  subject and a body of at most 5 lines. They are part of the design.
 
 ## Baselines
 

@@ -61,7 +61,13 @@ included.
 
 **Which model:** use the project's `Implementer:` line in AGENTS.md or
 CLAUDE.md (e.g. `Implementer: codex / gpt-5-mini`). If there is none, ask the
-user once and offer to record it there.
+user once, recommend a tier, and offer to record the answer there:
+- **Small, fast tier** (Haiku-class, Flash-class, mini) for cards whose
+  decisions are all confirmed, with files listed and test cases given. In
+  tests, Haiku 5.5 matched Sonnet 5.5 on every hidden acceptance test at
+  ~1/13 of the cost.
+- **Mid tier** (Sonnet-class) for slices with UI work, an unfamiliar framework,
+  or more than ~300 changed lines.
 
 ## After each slice
 

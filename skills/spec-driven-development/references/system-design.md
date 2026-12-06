@@ -1,7 +1,8 @@
 # System Design Pass (Plan section 6, plus 2–5)
 
-Answer each question in plan.md. One line is fine; "n/a because …" is fine.
-Skipping a question silently is not.
+Answer each question in plan.md in one line. Put the ones that don't apply
+together on one line: `n/a: retention, scale — <why>`. Skipping a question
+silently is not allowed.
 
 ## Data
 - What is the source of truth for each new field? Can two places disagree?

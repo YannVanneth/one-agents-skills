@@ -4,6 +4,16 @@ plan.md says **how** the spec will be built. Every section traces back to spec
 requirements (cite FR/AC ids). If the plan needs something the spec doesn't say,
 stop and update the spec first.
 
+## Shape: a list of decisions, not an essay
+
+- Each section is bullets, one line each: `- <decision> — <reason or AC id>`.
+  The threat model and UI states are tables.
+- Cite AC ids; never copy spec text into the plan.
+- Code appears only as one-line signatures, field lists and error codes.
+- A section with nothing to decide is one line: `n/a — <why>`.
+- A typical feature plan is 400–900 words. Past ~1,200 you are restating the
+  spec or explaining instead of deciding.
+
 ## Template
 
 ```markdown
@@ -11,29 +21,32 @@ stop and update the spec first.
 Spec: ./spec.md (status: Approved)
 
 ## 1. Context
-What exists today that this builds on or changes (files, modules, data). Gaps found.
+Files, modules and data this builds on (≤ 3 bullets). Gaps found.
 
 ## 2. Architecture
-Components and how data flows between them. Diagram if > 3 components.
-New dependencies and why (each one is a cost).
+Components and data flow, one bullet each. New dependencies and why.
 
 ## 3. Data model
-New/changed tables, fields, types, constraints, indexes. Migration + backfill for
-existing rows. What happens to old data.
+`table.field type constraint` per line. Migration, backfill, old rows.
 
 ## 4. Interfaces
-Endpoints / events / jobs / CLI: request, response, errors, who may call it.
-Changes to existing responses are breaking changes — list them explicitly.
+One line each: signature or route, errors, who may call it. Breaking changes listed.
 
 ## 5. Behavior details
-Algorithms, state transitions, time/date rules, ordering, idempotency.
+Only rules the spec leaves to engineering: state transitions, ordering, idempotency.
 
 ## 6. Failure modes and operations      ← see system-design.md
 ## 7. Security                          ← see security.md
+Threat model table, one row per entry point. Then these lines, all required:
+- Access control: <authentication; per-record authorization; how links sent outside are tokenized>
+- Abuse: <rate limit on every login, credential check, email/SMS send and paid call>
+- Input/output: <validation at the boundary; escaping for HTML, email headers, CSV>
+- Secrets and PII: <where secrets live; what personal data is masked or deleted>
+- n/a: <other checklist items that don't apply — why>
 ## 8. User experience                   ← see ui-design.md (if anyone sees new output)
 
 ## 9. Testing strategy
-Which AC is covered by which kind of test (unit / integration / end-to-end).
+`ACn → unit | integration | e2e` per line.
 
 ## 10. Rollout and rollback
 Flag/dry-run, migration order, how to turn it off, how to undo the migration.

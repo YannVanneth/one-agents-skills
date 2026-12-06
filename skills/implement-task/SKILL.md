@@ -10,8 +10,9 @@ your job is to build it correctly, cheaply, and report in a fixed shape.
 
 ## Steps
 
-1. Read the card. Read only the files it lists under "Files to read first",
-   plus the spec section it cites if a line is unclear. Don't explore the repo.
+1. Read the card, then every file under "Files to read first" in one batch
+   (parallel reads or one command). Read the spec section the card cites only
+   if a line is unclear. Don't explore the repo.
 2. Write the card's test cases first. Run the test command and see them fail.
 3. Implement until the test command passes. Edit only "Files you may edit".
 4. Run the full test command once more. Then report.

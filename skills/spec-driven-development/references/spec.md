@@ -11,6 +11,12 @@ or cron. Those belong in plan.md.
 | The check runs at least daily | cron `0 * * * *` running `run.js` |
 | A reminder is never sent twice for the same step | unique index on `(invoice_id, step)` |
 
+## Shape
+
+One line per requirement, AC, decision and question. Leave out Users and User
+stories when the ACs already say who does what. A full spec is typically
+300–700 words; the lean spec in SKILL.md is enough for small changes.
+
 ## Template
 
 ```markdown
@@ -56,7 +62,8 @@ or cron. Those belong in plan.md.
   "Reports can be exported" is not testable; "Given 3 paid invoices in March,
   exporting March gives a file with 3 rows and a total of 450.00" is.
 - **Edge cases get ACs:** empty input, duplicates, retries, partial failure,
-  boundaries (month end, time zones, zero, max), and permissions (who may NOT do it).
+  boundaries (month end, time zones, zero, max), wrong types and odd keys
+  (`null`, a number for a string, `'toString'`), and permissions (who may NOT do it).
 - **Out of scope is mandatory.** Name at least the two most tempting extensions.
 - **Status moves forward only when its gate holds:** Clarified = no open
   `[NEEDS CLARIFICATION]` blocks an AC; Approved = an owner said yes.

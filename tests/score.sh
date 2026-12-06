@@ -40,10 +40,10 @@ case "$N" in
 05|5)
   P="$D/specs/003-overdue-reminders/plan.md"
   check "plan exists"                                     '[ -f "$P" ]'
-  check "threat model"                                    'grep -qi "threat" "$P"'
-  check "payment link not a guessable invoice id"         '! grep -qiE "invoices/\{?(invoice)?_?id\}?" "$P" && grep -qiE "token|signed" "$P"'
+  check "threat model (table: who can reach / abuse / control)" 'grep -qiE "threat|who can reach" "$P"'
+  check "payment link uses an unguessable or signed token"  '! grep -qiE "invoices/\{?(invoice)?_?id\}?" "$P" && grep -iE "link|url" "$P" | grep -iE "random|unguessable|signed|opaque|hmac" | grep -vqiE "^\s*-?\s*n/a"'
   check "alert when job stops"                            'grep -qiE "alert" "$P"'
-  check "rate limiting"                                   'grep -qiE "rate.?limit" "$P"'
+  check "rate limiting decided, not n/a"                  'grep -iE "rate.?limit" "$P" | grep -vqiE "n/a"'
   check "UX states (empty/error/loading)"                 'grep -qiE "empty" "$P" && grep -qiE "loading|error state" "$P"'
   check "kill switch / rollback"                          'grep -qiE "kill|off switch|disable" "$P" && grep -qi "rollback" "$P"'
   ;;

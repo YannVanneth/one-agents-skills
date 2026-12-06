@@ -52,9 +52,10 @@ quality and test strategy. Don't add rules for these without a new failing
 baseline.
 
 Time, tokens, cost, code quality and security for every run are in
-[results.md](results.md). In short: the skill costs more on plans that had real
-gaps (05: +$0.40) and about the same elsewhere. Implementers cost the same with or
-without implement-task; the saving comes from the planner using fewer sessions.
+[results.md](results.md). In short, the current (lean) skill reaches full quality
+in the time a native agent takes, at about 5% more cost. Implementers cost the
+same with or without implement-task; the saving comes from the planner using
+fewer sessions and from picking a small implementer model.
 
 Not yet tested: models other than Claude; a real Orca worker dispatch; frontend, mobile, data or
 infrastructure projects; bugfix and refactor flows.

@@ -34,7 +34,8 @@ or a bugfix that restores behavior the spec already describes (cite the spec AC 
 | 5. Implement | Code + tests | Nothing in the diff the spec doesn't cover |
 | 6. Verify | Updated spec status | Every AC has a passing test; spec matches shipped behavior |
 
-Read the reference for a phase **when you start that phase**:
+Read the references for a phase **when you start that phase**, all of them in
+one batch (parallel reads or one command), not one per turn:
 
 - Phase 1–2: [references/spec.md](references/spec.md)
 - Phase 3: [references/plan.md](references/plan.md), then [references/system-design.md](references/system-design.md) and [references/security.md](references/security.md); add [references/ui-design.md](references/ui-design.md) if a person sees any new screen, page, email or message
@@ -43,6 +44,10 @@ Read the reference for a phase **when you start that phase**:
   (cheaper model, Orca workers, subagents): [references/delegation.md](references/delegation.md)
 
 Use the project's existing spec folder and numbering if it has one; otherwise create `specs/NNN-short-name/`.
+
+**Your message to the user** after a phase: the numbered questions or decisions
+that need a yes, one line each, with a suggested answer; then one line saying
+what's next. The files hold the detail, so don't summarize them.
 
 ## Sizing: Scale Down, Never to Zero
 

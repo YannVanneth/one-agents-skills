@@ -13,6 +13,12 @@ file import, email, CLI flag), write in plan.md:
 
 ## 2. Checklist
 
+These fill the required lines of plan section 7. Two are decisions the plan
+makes, never open questions or n/a:
+- Anything that leaves the system (email links, exports, download URLs) uses a
+  random or signed, expiring token, never a record id.
+- Every login or credential check is rate limited, HTTP Basic included.
+
 **Access control** (the most common real bug)
 - Authentication: is the caller who they claim? Every new route, admin page and API.
 - Authorization: is *this* caller allowed *this* record? Check ownership/tenant on
