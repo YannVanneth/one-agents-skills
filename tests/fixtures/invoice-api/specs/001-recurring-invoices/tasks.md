@@ -1,0 +1,8 @@
+- [x] T1 migration: recurrence + nextIssueDate
+- [x] T2 model validation for recurrence enum
+- [x] T3 PATCH endpoint
+- [x] T4 DELETE endpoint
+- [x] T5 issueRecurring() job
+- [ ] T6 schedule job daily
+- [ ] T7 tests for AC1-AC3
+- [ ] T8 docs

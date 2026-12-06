@@ -1,0 +1,56 @@
+{
+  "name": "one-agents-skills",
+  "version": "0.1.0",
+  "description": "Software development skills for coding agents: spec-driven development with built-in system design, security and UX passes.",
+  "author": {
+    "name": "Yann Vanneth"
+  },
+  "license": "MIT",
+  "keywords": [
+    "spec-driven-development",
+    "sdd",
+    "system-design",
+    "security",
+    "workflow"
+  ],
+  "dependencies": [
+    "ponytail",
+    "graphify",
+    {
+      "name": "superpowers",
+      "marketplace": "claude-plugins-official"
+    },
+    {
+      "name": "context7",
+      "marketplace": "claude-plugins-official"
+    },
+    {
+      "name": "security-guidance",
+      "marketplace": "claude-plugins-official"
+    },
+    {
+      "name": "code-review",
+      "marketplace": "claude-plugins-official"
+    },
+    {
+      "name": "frontend-design",
+      "marketplace": "claude-plugins-official"
+    },
+    {
+      "name": "playwright",
+      "marketplace": "claude-plugins-official"
+    },
+    {
+      "name": "modern-web-guidance",
+      "marketplace": "claude-plugins-official"
+    },
+    {
+      "name": "commit-commands",
+      "marketplace": "claude-plugins-official"
+    },
+    {
+      "name": "claude-md-management",
+      "marketplace": "claude-plugins-official"
+    }
+  ]
+}

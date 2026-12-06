@@ -1,0 +1,108 @@
+# one-agents-skills
+
+Skills that make coding agents follow solid software-development practice.
+
+| Skill | Use it for |
+|---|---|
+| [spec-driven-development](skills/spec-driven-development/SKILL.md) | Every feature or behavior change: spec → plan (system design, security, UX) → tasks → test-first implementation → verify against the spec |
+
+## Install
+
+**Every agent on your machine at once** (detects Claude Code, Codex, Gemini CLI,
+Copilot, Cursor, OpenCode, Amp and more; shows the plan and asks first):
+
+```bash
+git clone https://github.com/<github-user>/one-agents-skills && cd one-agents-skills
+bash install.sh --dry-run   # see what it would do
+bash install.sh
+```
+
+Claude Code gets the plugin with all companions. Other agents get the skill plus
+the portable companions (superpowers, ponytail, frontend-design,
+modern-web-guidance, graphify), pinned to reviewed commits; the script prints how
+to add the two MCP companions (context7, playwright).
+
+Or install by hand:
+
+**Claude Code** (as a plugin):
+
+```
+/plugin marketplace add <github-user>/one-agents-skills
+/plugin install one-agents-skills@one-agents-skills
+```
+
+**Claude Code** (personal skill, no plugin):
+
+```bash
+git clone https://github.com/<github-user>/one-agents-skills
+ln -s "$PWD/one-agents-skills/skills/spec-driven-development" ~/.claude/skills/
+```
+
+**Any other coding agent** (Codex, Gemini CLI, GitHub Copilot, Cursor, OpenCode, Amp,
+Windsurf, Cline, Kiro, Roo, Goose and ~60 more) with the open
+[skills CLI](https://github.com/vercel-labs/skills), which knows each agent's skills folder:
+
+```bash
+npx skills add <github-user>/one-agents-skills            # pick agents interactively
+npx skills add <github-user>/one-agents-skills -a codex -a gemini-cli -g   # or name them, global
+```
+
+## What gets installed with it
+
+Installing the plugin also installs these, and the skill uses each one at the
+matching phase:
+
+| Plugin | Source | Used for |
+|---|---|---|
+| [superpowers](https://github.com/obra/superpowers) | Anthropic official marketplace | brainstorming, plans, TDD, verification |
+| [context7](https://github.com/upstash/context7) | Anthropic official marketplace | current library docs while planning and coding |
+| security-guidance | Anthropic official marketplace | security warnings on edits, security review |
+| code-review | Anthropic official marketplace | multi-agent review of the diff |
+| frontend-design | Anthropic official marketplace | UI design pass |
+| [modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) | Anthropic official marketplace | web best practices, accessibility, performance |
+| playwright | Anthropic official marketplace | end-to-end checks of browser acceptance criteria |
+| commit-commands | Anthropic official marketplace | commit, push and PR creation |
+| claude-md-management | Anthropic official marketplace | keeps project conventions in CLAUDE.md |
+| [ponytail](https://github.com/DietrichGebert/ponytail) | this marketplace (pinned commit) | smallest code that satisfies the spec |
+| [graphify](https://github.com/Graphify-Labs/graphify) | this marketplace (pinned commit) | codebase knowledge graph for impact analysis |
+
+The official ones come from Anthropic's `claude-plugins-official` marketplace. If
+your Claude Code doesn't have it, add it first:
+`/plugin marketplace add anthropics/claude-plugins-official`.
+
+## Optional extras in this marketplace
+
+Listed here so they install with one command, but not installed automatically:
+
+| Plugin | Install | Why optional |
+|---|---|---|
+| [mattpocock-skills](https://github.com/mattpocock/skills) | `/plugin install mattpocock-skills@one-agents-skills` | Great slash commands (`/grill-me`, `/to-spec`, `/improve-codebase-architecture`, `/triage`), but its auto-triggered `tdd`, `code-review` and `diagnosing-bugs` overlap with superpowers |
+| [find-skills](https://github.com/vercel-labs/skills) | `/plugin install find-skills@one-agents-skills` | Most-installed skill on skills.sh; lets the agent find and install more skills on request, so review what it installs |
+
+Browser automation alternative to Playwright: [agent-browser](https://github.com/vercel-labs/agent-browser)
+(`/plugin marketplace add vercel-labs/agent-browser`).
+
+## Recommended, install yourself if they fit your stack
+
+Not auto-installed because they need an account, a language toolchain, or a
+specific service. All are in `claude-plugins-official`:
+
+| Need | Plugin |
+|---|---|
+| Static security scanning (needs Semgrep login) | `semgrep` |
+| Deep security audits (CC-BY-SA) | [trailofbits/skills](https://github.com/trailofbits/skills) — `/plugin marketplace add trailofbits/skills` |
+| Type-aware code intelligence | `typescript-lsp`, `pyright-lsp`, `gopls-lsp`, `rust-analyzer-lsp` |
+| Performance traces in Chrome | `chrome-devtools-mcp` |
+| Issues and PRs on your forge | `github`, `gitlab` |
+| Tickets | `linear`, `atlassian` |
+| Production errors | `sentry` |
+| Turning repeated mistakes into hooks | `hookify` |
+
+Other agents (Codex, Gemini) only get the skill itself; it works without the
+companions and uses them when they are present.
+
+## How these skills are made
+
+Each skill is written test-first: agents are run on realistic pressure scenarios
+**without** the skill, their failures are recorded, the skill is written to fix
+exactly those failures, and the scenarios are re-run **with** the skill until they pass.

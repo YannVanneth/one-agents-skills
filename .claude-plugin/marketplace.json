@@ -1,0 +1,97 @@
+{
+  "name": "one-agents-skills",
+  "owner": {
+    "name": "Yann Vanneth"
+  },
+  "metadata": {
+    "description": "Software development skills for coding agents, built test-first."
+  },
+  "allowCrossMarketplaceDependenciesOn": [
+    "claude-plugins-official"
+  ],
+  "plugins": [
+    {
+      "name": "one-agents-skills",
+      "source": "./",
+      "description": "Software development skills for coding agents: spec-driven development with built-in system design, security and UX passes.",
+      "version": "0.1.0",
+      "dependencies": [
+        "ponytail",
+        "graphify",
+        {
+          "name": "superpowers",
+          "marketplace": "claude-plugins-official"
+        },
+        {
+          "name": "context7",
+          "marketplace": "claude-plugins-official"
+        },
+        {
+          "name": "security-guidance",
+          "marketplace": "claude-plugins-official"
+        },
+        {
+          "name": "code-review",
+          "marketplace": "claude-plugins-official"
+        },
+        {
+          "name": "frontend-design",
+          "marketplace": "claude-plugins-official"
+        },
+        {
+          "name": "playwright",
+          "marketplace": "claude-plugins-official"
+        },
+        {
+          "name": "modern-web-guidance",
+          "marketplace": "claude-plugins-official"
+        },
+        {
+          "name": "commit-commands",
+          "marketplace": "claude-plugins-official"
+        },
+        {
+          "name": "claude-md-management",
+          "marketplace": "claude-plugins-official"
+        }
+      ]
+    },
+    {
+      "name": "ponytail",
+      "description": "Third-party (Dietrich Gebert, MIT): forces the simplest solution that works. Installed as a dependency of one-agents-skills.",
+      "source": {
+        "source": "github",
+        "repo": "DietrichGebert/ponytail",
+        "sha": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10"
+      }
+    },
+    {
+      "name": "graphify",
+      "description": "Third-party (Graphify Labs, Apache-2.0): turns a codebase into a queryable knowledge graph. Installed as a dependency of one-agents-skills.",
+      "source": {
+        "source": "github",
+        "repo": "Graphify-Labs/graphify",
+        "sha": "0d369afe6710eb9dd22366fcca1ee28024083235"
+      }
+    },
+    {
+      "name": "mattpocock-skills",
+      "description": "Optional, third-party (Matt Pocock, MIT): grill-me, to-spec, improve-codebase-architecture, triage and more. Note: its auto-triggered tdd/code-review/diagnosing-bugs overlap with superpowers.",
+      "source": {
+        "source": "github",
+        "repo": "mattpocock/skills",
+        "sha": "f72828b1963140a33111a18bb3c4c64ebac305bc"
+      }
+    },
+    {
+      "name": "find-skills",
+      "description": "Optional, third-party (Vercel Labs, MIT): lets the agent search and install skills from the open skills ecosystem when you ask for a new capability. Review what it installs.",
+      "source": {
+        "source": "git-subdir",
+        "url": "vercel-labs/skills",
+        "path": "skills/find-skills",
+        "sha": "71e158fd4abf3aa2f1c9d51d06e83d74a1cfa862"
+      }
+    }
+  ]
+}
