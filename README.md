@@ -27,7 +27,7 @@ Skills that make coding agents follow solid software-development practice.
 Copilot, Cursor, OpenCode, Amp and more; shows the plan and asks first):
 
 ```bash
-git clone https://github.com/<github-user>/one-agents-skills && cd one-agents-skills
+git clone https://github.com/YannVanneth/one-agents-skills && cd one-agents-skills
 bash install.sh --dry-run   # see what it would do
 bash install.sh
 ```
@@ -42,15 +42,16 @@ Or install by hand:
 **Claude Code** (as a plugin):
 
 ```
-/plugin marketplace add <github-user>/one-agents-skills
+/plugin marketplace add YannVanneth/one-agents-skills
 /plugin install one-agents-skills@one-agents-skills
 ```
 
 **Claude Code** (personal skill, no plugin):
 
 ```bash
-git clone https://github.com/<github-user>/one-agents-skills
+git clone https://github.com/YannVanneth/one-agents-skills
 ln -s "$PWD/one-agents-skills/skills/spec-driven-development" ~/.claude/skills/
+ln -s "$PWD/one-agents-skills/skills/implement-task" ~/.claude/skills/
 ```
 
 **Any other coding agent** (Codex, Gemini CLI, GitHub Copilot, Cursor, OpenCode, Amp,
@@ -58,8 +59,8 @@ Windsurf, Cline, Kiro, Roo, Goose and ~60 more) with the open
 [skills CLI](https://github.com/vercel-labs/skills), which knows each agent's skills folder:
 
 ```bash
-npx skills add <github-user>/one-agents-skills            # pick agents interactively
-npx skills add <github-user>/one-agents-skills -a codex -a gemini-cli -g   # or name them, global
+npx skills add YannVanneth/one-agents-skills            # pick agents interactively
+npx skills add YannVanneth/one-agents-skills -a codex -a gemini-cli -g   # or name them, global
 ```
 
 ## What gets installed with it
@@ -116,6 +117,31 @@ specific service. All are in `claude-plugins-official`:
 
 Other agents (Codex, Gemini) only get the skill itself; it works without the
 companions and uses them when they are present.
+
+## Does it help? Measured results
+
+Every scenario was run by a fresh agent with and without the skills, on the same
+project, and scored by scripts in [tests/](tests/). Six planning scenarios on
+Claude Opus 5.5:
+
+| | Native agent | With the skills |
+|---|---|---|
+| Quality checks passed | 15/27 | **27/27** |
+| Total time | 435s | **431s** |
+| Total API cost | $2.57 | **$2.70** (+5%) |
+
+What the native agent missed:
+- It shipped money rules nobody had confirmed.
+- It wrote tests that copied the code's behavior instead of checking the spec.
+- Its plans had a guessable payment link, no login rate limit, and no alert for a job that stops.
+- Its release had no rollback plan.
+
+The implementers (Sonnet 5.5 and Haiku 5.5) passed every hidden acceptance test.
+Haiku did it at about 1/13 of Sonnet's cost.
+
+Details, per-run time, tokens, cost, code quality and security:
+[tests/results.md](tests/results.md). Reproduce with `tests/score.sh`,
+`tests/metrics.sh` and `tests/cost.py`.
 
 ## How these skills are made
 

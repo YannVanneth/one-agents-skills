@@ -12,7 +12,7 @@
 # (https://github.com/vercel-labs/skills), pinned to reviewed commits.
 set -euo pipefail
 
-SOURCE="${ONE_AGENTS_SKILLS_SOURCE:-<github-user>/one-agents-skills}"
+SOURCE="${ONE_AGENTS_SKILLS_SOURCE:-YannVanneth/one-agents-skills}"
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 [ -f "$DIR/skills/spec-driven-development/SKILL.md" ] && SOURCE="$DIR"
 
