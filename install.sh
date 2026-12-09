@@ -51,6 +51,7 @@ HAS_CLAUDE=0; command -v claude >/dev/null 2>&1 && HAS_CLAUDE=1
 
 PLAN=()
 if [ "$HAS_CLAUDE" = 1 ]; then
+  PLAN+=("claude plugin marketplace add anthropics/claude-plugins-official")  # dependencies live here
   PLAN+=("claude plugin marketplace add $SOURCE")
   PLAN+=("claude plugin install one-agents-skills@one-agents-skills")
 fi

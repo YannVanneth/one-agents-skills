@@ -40,19 +40,34 @@ the portable companions (superpowers, ponytail, frontend-design,
 modern-web-guidance, graphify), pinned to reviewed commits; the script prints how
 to add the two MCP companions (context7, playwright).
 
+Security scan notes from the `skills` CLI (December 2026):
+- **modern-web-guidance** (Google Chrome) is flagged CRITICAL by Snyk. The skill
+  tells the agent to run `npx -y modern-web-guidance@latest`, so the code it runs
+  is not covered by our commit pin.
+- **graphify** has two low-severity Socket alerts, which look like a packaging
+  defect.
+
+Review both before use, or skip them with `--skill-only`.
+
 Or install by hand:
 
 **Claude Code** (as a plugin):
 
 ```
+/plugin marketplace add anthropics/claude-plugins-official
 /plugin marketplace add YannVanneth/one-agents-skills
 /plugin install one-agents-skills@one-agents-skills
 ```
+
+The first line is needed on a fresh Claude Code: the companions come from the
+official marketplace, and the install fails without it. If you already have it,
+the line does nothing.
 
 **Claude Code** (personal skill, no plugin):
 
 ```bash
 git clone https://github.com/YannVanneth/one-agents-skills
+mkdir -p ~/.claude/skills
 ln -s "$PWD/one-agents-skills/skills/spec-driven-development" ~/.claude/skills/
 ln -s "$PWD/one-agents-skills/skills/implement-task" ~/.claude/skills/
 ```
