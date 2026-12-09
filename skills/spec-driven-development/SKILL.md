@@ -34,8 +34,19 @@ or a bugfix that restores behavior the spec already describes (cite the spec AC 
 | 5. Implement | Code + tests | Nothing in the diff the spec doesn't cover |
 | 6. Verify | Updated spec status | Every AC has a passing test; spec matches shipped behavior |
 
-Read the references for a phase **when you start that phase**, all of them in
-one batch (parallel reads or one command), not one per turn:
+**Work in few turns.** Every turn re-reads the whole conversation, so a turn
+costs more than the words in it:
+
+1. First command: read the project files you need **and** the phase's references
+   below together, in one command or parallel reads.
+2. Decide everything, then write each file once, complete. Files that don't
+   depend on each other (plan.md and tasks.md) go out in the same turn as
+   parallel writes.
+3. To record answers in an existing file, make all the edits in one turn.
+4. After writing, run one check (tests, or a grep that every AC id appears) and
+   edit only what it shows is wrong.
+
+References per phase:
 
 - Phase 1–2: [references/spec.md](references/spec.md)
 - Phase 3: [references/plan.md](references/plan.md), then [references/system-design.md](references/system-design.md) and [references/security.md](references/security.md); add [references/ui-design.md](references/ui-design.md) if a person sees any new screen, page, email or message
@@ -118,6 +129,13 @@ that phase; if not, the steps in this skill and its references are enough.
 - Implement: `ponytail` — decides *how much code* (smallest change that satisfies
   the spec); this skill decides *whether* a spec and confirmation come first
 - Clarify / exploring ideas: `superpowers:brainstorming`
+- `mattpocock-skills` commands only the user can start, so name them in your
+  message: more than ~5 open questions or an unsure design → `/grill-me`;
+  planning in code that is hard to change → `/improve-codebase-architecture`;
+  incoming bug reports or issues → `/triage`; a confirmed spec the team tracks
+  in an issue tracker → `/to-spec`
+- A skill named here isn't installed and the phase needs it: find it with
+  `find-skills`, and ask the user before installing
 - Plan writing: `superpowers:writing-plans`
 - Plan + implement, any third-party library or framework: `context7` — look up the
   current docs for the installed version instead of relying on memory

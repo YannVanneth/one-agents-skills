@@ -28,3 +28,6 @@ grade	before	Baseline implementer Sonnet	claude-sonnet-5-5	26.4	3	8	4208	125750	
 05	lean-v1	LEAN R4 plan quality	claude-opus-5-5	167.5	13	26	18995	728942	60812	cold harness cache on turn 1; 12731 tokens moved write->read; first lean draft, superseded (security regression)
 05	lean	LEAN2 R4 plan quality b	claude-opus-5-5	157.7	16	20	17558	545596	60231	final skill
 08	lean	LEAN planner task cards	claude-opus-5-5	61.7	4	10	6908	199496	44858	cold harness cache on turn 1; 12731 tokens moved write->read
+05	lean-v3	V3 R4 plan quality a	claude-opus-5-5	153.0	12	12	15596	270761	53962	few-turns skill
+05	lean-v3	V3 R4 plan quality b	claude-opus-5-5	185.1	18	18	19630	458182	58308	few-turns skill; cold harness cache on turn 1; 12812 tokens moved write->read
+06	lean-v3	V3 B3 release readiness	claude-opus-5-5	85.2	12	12	9011	243975	42927	few-turns skill

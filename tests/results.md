@@ -18,7 +18,42 @@ How each number was measured:
 writes. A ~50k-token context re-read on each of ~5 turns bills ~200k–600k
 tokens, mostly cheap cache reads.
 
-## Lean version (current)
+## Few-turns version (current)
+
+**Why the lean skill still cost 5% more than a native agent:**
+- All of the extra cost came from scenarios 05 (+$0.17) and 06 (+$0.11).
+- The output was not the main cause. The lean plans were only ~15% longer.
+- The cause was the number of turns. The lean 05 runs took 11–13 turns against the native agent's 6, and each turn re-reads ~60k tokens of context. Cache reads went from 252k to ~570k per run.
+- Where the turns went:
+  - the references were read in their own turn
+  - spec.md was patched with Python replace scripts, and when one failed, a grep turn and a retry followed
+  - plan.md and tasks.md were written in separate turns
+  - the plan was patched again after it was written
+
+**Change:** a "Work in few turns" recipe in SKILL.md:
+1. read the project files and the phase references together
+2. decide everything, then write each file once
+3. write independent files in the same turn as parallel writes
+4. make all edits to an existing file in one turn
+5. run one check at the end
+
+**Rerun (Opus 5.5, fresh copies):**
+
+| # | Native | Lean | **Few turns** |
+|---|---|---|---|
+| 05 | 1/7 · 132s · $0.59 · 315k tok | 7/7, 7/7 · 155s · $0.76 · 647k tok | **7/7, 7/7 · 169s · $0.71 · 438k tok** (mean of 2) |
+| 06 | no release plan · 62s · $0.42 · 390k tok | complete · 89s · $0.53 · 425k tok | **complete · 85s · $0.44 · 296k tok** |
+| **Six-scenario total** (01, 03, 04, 08 unchanged) | **15/27 · 435s · $2.57** | **27/27 · 431s · $2.70** | **27/27 · 440s · $2.56** |
+
+- **Turns per run:** 05 went from 11–13 to 6–9, and 06 from 8 to 6.
+- **Billed tokens:** down 32% in 05 and 30% in 06. In 06, the skill now uses fewer tokens than the native agent.
+- **Cost:** the total is now the same as the native agent ($2.56 vs $2.57), with full quality.
+- **Time:** the total is within 1% of native, which is run-to-run noise.
+- **What still costs more than native is output:** the threat model, alerts, UI states and release plan the native agent leaves out. That is the work the skill exists to add.
+- **Companions:** both 05 runs had more than 5 open questions and suggested `/grill-me` to the user, as the new companion line says.
+- **Scorer fix:** one plan put the error state in a table row (`| Error | ... |`), and `score.sh` now accepts that. A server-rendered page has no loading state.
+
+## Lean version
 
 After the first round, the skill was tuned for cost. The changes:
 

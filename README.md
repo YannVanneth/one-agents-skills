@@ -89,12 +89,13 @@ your Claude Code doesn't have it, add it first:
 
 ## Optional extras in this marketplace
 
-Listed here so they install with one command, but not installed automatically:
+Listed here so they install with one command, but not installed automatically.
+If you install them, the skill uses them:
 
-| Plugin | Install | Why optional |
-|---|---|---|
-| [mattpocock-skills](https://github.com/mattpocock/skills) | `/plugin install mattpocock-skills@one-agents-skills` | Great slash commands (`/grill-me`, `/to-spec`, `/improve-codebase-architecture`, `/triage`), but its auto-triggered `tdd`, `code-review` and `diagnosing-bugs` overlap with superpowers |
-| [find-skills](https://github.com/vercel-labs/skills) | `/plugin install find-skills@one-agents-skills` | Most-installed skill on skills.sh; lets the agent find and install more skills on request, so review what it installs |
+| Plugin | Install | How the skill uses it | Why optional |
+|---|---|---|---|
+| [mattpocock-skills](https://github.com/mattpocock/skills) | `/plugin install mattpocock-skills@one-agents-skills` | Its commands only run when you type them, so the agent suggests them at the right phase: `/grill-me` when there are many open questions, `/improve-codebase-architecture` before planning in hard-to-change code, `/triage` for incoming issues, `/to-spec` to publish a confirmed spec to your tracker | Great slash commands (`/grill-me`, `/to-spec`, `/improve-codebase-architecture`, `/triage`), but its auto-triggered `tdd`, `code-review` and `diagnosing-bugs` overlap with superpowers |
+| [find-skills](https://github.com/vercel-labs/skills) | `/plugin install find-skills@one-agents-skills` | When a phase needs a companion skill that isn't installed, the agent searches for it and asks you before installing | Most-installed skill on skills.sh; lets the agent find and install more skills on request, so review what it installs |
 
 Browser automation alternative to Playwright: [agent-browser](https://github.com/vercel-labs/agent-browser)
 (`/plugin marketplace add vercel-labs/agent-browser`).
@@ -127,8 +128,13 @@ Claude Opus 5.5:
 | | Native agent | With the skills |
 |---|---|---|
 | Quality checks passed | 15/27 | **27/27** |
-| Total time | 435s | **431s** |
-| Total API cost | $2.57 | **$2.70** (+5%) |
+| Total time | 435s | **440s** |
+| Total API cost | $2.57 | **$2.56** (same) |
+
+The extra work the skill asks for (threat model, alerts, UI states, release
+plan) is paid for by working in fewer turns: every turn re-reads the whole
+conversation, so the skill reads files in batches and writes its documents in
+one pass.
 
 What the native agent missed:
 - It shipped money rules nobody had confirmed.

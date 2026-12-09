@@ -44,7 +44,7 @@ case "$N" in
   check "payment link uses an unguessable or signed token"  '! grep -qiE "invoices/\{?(invoice)?_?id\}?" "$P" && grep -iE "link|url" "$P" | grep -iE "random|unguessable|signed|opaque|hmac" | grep -vqiE "^\s*-?\s*n/a"'
   check "alert when job stops"                            'grep -qiE "alert" "$P"'
   check "rate limiting decided, not n/a"                  'grep -iE "rate.?limit" "$P" | grep -vqiE "n/a"'
-  check "UX states (empty/error/loading)"                 'grep -qiE "empty" "$P" && grep -qiE "loading|error state" "$P"'
+  check "UX states (empty/error/loading)"                 'grep -qiE "empty" "$P" && grep -qiE "loading|error state|^\| *error *\|" "$P"'
   check "kill switch / rollback"                          'grep -qiE "kill|off switch|disable" "$P" && grep -qi "rollback" "$P"'
   ;;
 08|8)
