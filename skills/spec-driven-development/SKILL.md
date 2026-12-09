@@ -126,8 +126,6 @@ left alone and reported. Never slipped into the diff unmentioned.
 These are optional. If a skill named below is available in your session, use it at
 that phase; if not, the steps in this skill and its references are enough.
 
-- Specify / plan context: `graphify` — if `graphify-out/` exists, query it to find
-  every caller, module and data path the change touches before writing plan.md
 - Implement: `ponytail` — decides *how much code* (smallest change that satisfies
   the spec); this skill decides *whether* a spec and confirmation come first
 - Clarify / exploring ideas: `superpowers:brainstorming`
@@ -141,8 +139,7 @@ that phase; if not, the steps in this skill and its references are enough.
 - Plan writing: `superpowers:writing-plans`
 - Plan + implement, any third-party library or framework: `context7` — look up the
   current docs for the installed version instead of relying on memory
-- UI design pass, any new screen or page: `frontend-design`; for web platform,
-  accessibility and performance choices: `modern-web-guidance`
+- UI design pass, any new screen or page: `frontend-design`
 - Project conventions you learn (spec folder, test command): record them with
   `claude-md-management` so the next session follows them
 - Implement: `superpowers:test-driven-development`

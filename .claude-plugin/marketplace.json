@@ -17,7 +17,6 @@
       "version": "0.1.0",
       "dependencies": [
         "ponytail",
-        "graphify",
         {
           "name": "superpowers",
           "marketplace": "claude-plugins-official"
@@ -43,10 +42,6 @@
           "marketplace": "claude-plugins-official"
         },
         {
-          "name": "modern-web-guidance",
-          "marketplace": "claude-plugins-official"
-        },
-        {
           "name": "commit-commands",
           "marketplace": "claude-plugins-official"
         },
@@ -67,15 +62,6 @@
         "source": "github",
         "repo": "DietrichGebert/ponytail",
         "sha": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10"
-      }
-    },
-    {
-      "name": "graphify",
-      "description": "Third-party (Graphify Labs, Apache-2.0): turns a codebase into a queryable knowledge graph. Installed as a dependency of one-agents-skills.",
-      "source": {
-        "source": "github",
-        "repo": "Graphify-Labs/graphify",
-        "sha": "0d369afe6710eb9dd22366fcca1ee28024083235"
       }
     },
     {

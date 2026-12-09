@@ -15,7 +15,6 @@
   ],
   "dependencies": [
     "ponytail",
-    "graphify",
     {
       "name": "superpowers",
       "marketplace": "claude-plugins-official"
@@ -38,10 +37,6 @@
     },
     {
       "name": "playwright",
-      "marketplace": "claude-plugins-official"
-    },
-    {
-      "name": "modern-web-guidance",
       "marketplace": "claude-plugins-official"
     },
     {

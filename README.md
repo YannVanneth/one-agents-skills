@@ -36,18 +36,9 @@ bash install.sh
 ```
 
 Claude Code gets the plugin with all companions. Other agents get the skill plus
-the portable companions (superpowers, ponytail, frontend-design,
-modern-web-guidance, graphify), pinned to reviewed commits; the script prints how
+the portable companions (superpowers, ponytail, frontend-design), pinned to
+reviewed commits; the script prints how
 to add the two MCP companions (context7, playwright).
-
-Security scan notes from the `skills` CLI (December 2026):
-- **modern-web-guidance** (Google Chrome) is flagged CRITICAL by Snyk. The skill
-  tells the agent to run `npx -y modern-web-guidance@latest`, so the code it runs
-  is not covered by our commit pin.
-- **graphify** has two low-severity Socket alerts, which look like a packaging
-  defect.
-
-Review both before use, or skip them with `--skill-only`.
 
 Or install by hand:
 
@@ -94,12 +85,10 @@ matching phase:
 | code-review | Anthropic official marketplace | multi-agent review of the diff |
 | code-simplifier | Anthropic official marketplace | cleans up the changed code after tests pass (Claude Code only: it's a subagent, not a skill) |
 | frontend-design | Anthropic official marketplace | UI design pass |
-| [modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) | Anthropic official marketplace | web best practices, accessibility, performance |
 | playwright | Anthropic official marketplace | end-to-end checks of browser acceptance criteria |
 | commit-commands | Anthropic official marketplace | commit, push and PR creation |
 | claude-md-management | Anthropic official marketplace | keeps project conventions in CLAUDE.md |
 | [ponytail](https://github.com/DietrichGebert/ponytail) | this marketplace (pinned commit) | smallest code that satisfies the spec |
-| [graphify](https://github.com/Graphify-Labs/graphify) | this marketplace (pinned commit) | codebase knowledge graph for impact analysis |
 
 The official ones come from Anthropic's `claude-plugins-official` marketplace. If
 your Claude Code doesn't have it, add it first:
