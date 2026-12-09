@@ -19,6 +19,8 @@ Rules:
   One line per task; group ACs that touch the same code.
 - Security controls and UX states from the plan are tasks too, including
   negative tests (wrong user refused, invalid input rejected).
+- Test tasks take their cases from spec.md's Test design lines, at the level
+  [testing.md](testing.md) picks.
 - Order by dependency: data/migrations → core logic → interfaces → UI → ops (alerts,
   flags) → docs. Mark independent tasks `[P]`.
 - Tick tasks in tasks.md as you finish them, so anyone can resume the work.
@@ -35,7 +37,8 @@ Rules:
 
 Run through this and report the result to the user:
 
-1. Test suite passes — run it and read the output; don't assume.
+1. Test suite passes — run it and read the output; don't assume. Then the
+   checks in [testing.md](testing.md) "After the suite passes".
 2. Make a table: each AC → the test that proves it → pass/fail. Any AC with no test
    is not done.
 3. Diff review: every changed behavior traces to an AC. Anything else is reverted

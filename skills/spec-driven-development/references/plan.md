@@ -48,7 +48,7 @@ Threat model table, one row per entry point. Then these lines, all required:
 ## 8. User experience                   ← see ui-design.md (if anyone sees new output)
 
 ## 9. Testing strategy
-One line: test levels and tools. The AC → test map is tasks.md.
+One line: test levels and tools, picked with testing.md. The AC → test map is tasks.md.
 
 ## 10. Rollout and rollback
 Flag/dry-run, migration order, how to turn it off, how to undo the migration.

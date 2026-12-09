@@ -18,6 +18,22 @@ How each number was measured:
 writes. A ~50k-token context re-read on each of ~5 turns bills ~200k–600k
 tokens, mostly cheap cache reads.
 
+## QA test design (scenario 04, Sonnet 5.5)
+
+The spec template gained a required **Test design** section (boundaries, input
+classes, states, rule combinations, failures, who may not, each naming its AC
+ids), and Phases 4–6 gained `references/testing.md`: test levels, input
+validation, NFR tests, test quality, risk-based depth, exploratory testing,
+owner acceptance and smoke tests.
+
+| | Before (5 runs) | After (3 runs) |
+|---|---|---|
+| Score 04 | 6/6 | 6/6 |
+| AC for the boundary "due today → no reminder" | 1 of 5 | 3 of 3 |
+| ACs for just below / on / above the due date | 0 of 5 | 3 of 3 |
+| Tool calls | 5 | 4 |
+| Cost per run | $0.133 | $0.137 (+3%) |
+
 ## Current version: cheaper than native, on Sonnet
 
 Goal: fewer tokens and lower cost than a native agent, with full quality.

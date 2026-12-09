@@ -4,7 +4,7 @@ Skills that make coding agents follow solid software-development practice.
 
 | Skill | Use it for |
 |---|---|
-| [spec-driven-development](skills/spec-driven-development/SKILL.md) | Every feature or behavior change: spec → plan (system design, security, UX) → tasks → test-first implementation → verify against the spec |
+| [spec-driven-development](skills/spec-driven-development/SKILL.md) | Every feature or behavior change: spec with QA test design (boundaries, input classes, states, failures) → plan (system design, security, UX) → tasks → test-first implementation at the right test level → verify, exploratory test and owner acceptance |
 | [implement-task](skills/implement-task/SKILL.md) | The implementer side: a cheaper model (any provider) builds one task card and reports in a fixed 6-line format |
 
 ## Plan on a mid-tier model, implement on a small one

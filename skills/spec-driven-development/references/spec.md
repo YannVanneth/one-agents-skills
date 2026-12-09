@@ -43,6 +43,14 @@ stories when the ACs already say who does what. A full spec is typically
 - AC1: Given <state>, when <event>, then <observable result>.
   (Concrete values: dates, amounts, counts. Each AC must be testable as written.)
 
+## Test design
+- Boundaries: <each limit: just below, on, just above> → AC…
+- Input classes: <each valid kind; each invalid kind rejected> → AC…
+- States: <each allowed change; one forbidden change per state> → AC…
+- Rule combinations: <one per row of the condition table> → AC…
+- Failures: <timeout, retry/duplicate, partial failure, two at once> → AC…
+- Who may not: <each role or owner refused> → AC…
+
 ## Decisions
 - <decision> [CONFIRMED by <who>, <when>] | [PROPOSED — awaiting <who>]
 
@@ -61,9 +69,12 @@ stories when the ACs already say who does what. A full spec is typically
 - **Every requirement has at least one AC; every AC has concrete values.**
   "Reports can be exported" is not testable; "Given 3 paid invoices in March,
   exporting March gives a file with 3 rows and a total of 450.00" is.
-- **Edge cases get ACs:** empty input, duplicates, retries, partial failure,
-  boundaries (month end, time zones, zero, max), wrong types and odd keys
-  (`null`, a number for a string, `'toString'`), and permissions (who may NOT do it).
+- **Test design names the AC ids for every line**, or says `none` when the
+  feature has no such thing. Each limit (a date, amount, count, length) gets
+  three ACs: just below, exactly on, just above, e.g. due yesterday / due today
+  / not yet due. Input classes include empty, `null`, a number for a string,
+  odd keys (`'toString'`), month end, time zones, zero and max. A line with no
+  AC is a missing AC: add it, or a `[NEEDS CLARIFICATION]` if the rule is unknown.
 - **Out of scope is mandatory.** Name at least the two most tempting extensions.
 - **Status moves forward only when its gate holds:** Clarified = no open
   `[NEEDS CLARIFICATION]` blocks an AC; Approved = an owner said yes.

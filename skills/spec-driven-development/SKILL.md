@@ -52,7 +52,7 @@ References per phase:
 
 - Phase 1–2: [references/spec.md](references/spec.md)
 - Phase 3: [references/plan.md](references/plan.md), then [references/system-design.md](references/system-design.md) and [references/security.md](references/security.md); add [references/ui-design.md](references/ui-design.md) if a person sees any new screen, page, email or message
-- Phase 4–6: [references/tasks-and-verify.md](references/tasks-and-verify.md)
+- Phase 4–6: [references/tasks-and-verify.md](references/tasks-and-verify.md) and [references/testing.md](references/testing.md)
 - Phase 4–5, if another model, agent or session will implement the tasks
   (cheaper model, Orca workers, subagents): [references/delegation.md](references/delegation.md)
 

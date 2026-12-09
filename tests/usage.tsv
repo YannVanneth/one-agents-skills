@@ -44,3 +44,6 @@ grade	before	Baseline implementer Sonnet	claude-sonnet-5-5	26.4	3	8	4208	125750	
 05	lean-v4	V4 R4 plan quality a	claude-opus-5-5	117.0	9	14	12546	324897	51075	current skill
 01	sonnet-skill	SON skill R1 late fees	claude-sonnet-5-5	18.5	6	8	2244	139553	36583	current skill
 03	sonnet-skill	SON skill R3 code-first	claude-sonnet-5-5	30.9	7	12	3589	242574	38771	current skill
+04	sonnet-skill	SON skill S4 v7 a	claude-sonnet-5-5	28.1	4	8	3414	137541	36604	test design slot; cold harness cache on turn 1; 12812 tokens moved write->read
+04	sonnet-skill	SON skill S4 v7 b	claude-sonnet-5-5	31.6	4	8	3336	137581	36641	test design slot
+04	sonnet-skill	SON skill S4 v7 c	claude-sonnet-5-5	28.4	4	8	2967	137541	36349	test design slot
