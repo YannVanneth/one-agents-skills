@@ -7,12 +7,15 @@ Skills that make coding agents follow solid software-development practice.
 | [spec-driven-development](skills/spec-driven-development/SKILL.md) | Every feature or behavior change: spec → plan (system design, security, UX) → tasks → test-first implementation → verify against the spec |
 | [implement-task](skills/implement-task/SKILL.md) | The implementer side: a cheaper model (any provider) builds one task card and reports in a fixed 6-line format |
 
-## Plan on a strong model, implement on a cheaper one
+## Plan on a mid-tier model, implement on a small one
 
-1. On a strong model (e.g. Opus), use spec-driven-development to write the spec,
-   plan and **task cards**. It sizes the work into as few sessions as possible
-   (each new session costs tens of thousands of tokens of overhead) and puts only
-   human-confirmed decisions on the cards.
+1. On a mid-tier model (e.g. Sonnet), use spec-driven-development to write the spec,
+   plan and **task cards**. The skill sizes the work into as few sessions as
+   possible (each new session costs tens of thousands of tokens of overhead) and
+   puts only human-confirmed decisions on the cards. Sonnet with the skill passed
+   every planning check that native Opus failed, at about a third of the cost.
+   A frontier model (Opus) may be worth it for unusual architecture or a very
+   large codebase, which these tests don't cover.
 2. The cards go to a cheaper model from any provider. Set it once in AGENTS.md or
    CLAUDE.md, e.g. `Implementer: codex / gpt-5-mini`. The planner dispatches:
    - **in Orca**: one worker per slice, parallel slices in child worktrees;
@@ -122,19 +125,26 @@ companions and uses them when they are present.
 ## Does it help? Measured results
 
 Every scenario was run by a fresh agent with and without the skills, on the same
-project, and scored by scripts in [tests/](tests/). Six planning scenarios on
-Claude Opus 5.5:
+project, and scored by scripts in [tests/](tests/). Six planning scenarios:
 
-| | Native agent | With the skills |
-|---|---|---|
-| Quality checks passed | 15/27 | **27/27** |
-| Total time | 435s | **440s** |
-| Total API cost | $2.57 | **$2.56** (same) |
+| | Native agent, Opus 5.5 | Skill, Opus 5.5 | **Skill, Sonnet 5.5** |
+|---|---|---|---|
+| Quality checks passed | 15/27 | 27/27 | **27/27** |
+| Total time | 435s | 440s | **216s** (−50%) |
+| Billed tokens | 1.64M | 1.75M | **1.46M** (−11%) |
+| Total API cost | $2.57 | $2.56 | **$0.98** (−62%) |
 
-The extra work the skill asks for (threat model, alerts, UI states, release
-plan) is paid for by working in fewer turns: every turn re-reads the whole
-conversation, so the skill reads files in batches and writes its documents in
-one pass.
+**With this skill, Sonnet does the planning job that native Opus gets wrong, at
+about a third of the cost.** Without the skill, Sonnet makes the same mistakes as
+native Opus: a guessable payment link, no alerting or rate limits, and no release
+plan. The skill adds about $0.04 per task to a Sonnet run.
+
+What keeps the cost low:
+- **Fewer turns.** Every turn re-reads the whole conversation, so the skill
+  reads files in batches and writes its documents in one pass.
+- **Short documents.** Plans are capped at about 900 words, with one line per
+  decision. Each fact lives in one file.
+- **A mid-tier planner and a small-tier implementer.**
 
 What the native agent missed:
 - It shipped money rules nobody had confirmed.

@@ -72,7 +72,10 @@ stories when the ACs already say who does what. A full spec is typically
 
 - Batch all questions into one message, numbered, most blocking first, each answerable
   in one line.
-- Write answers into the spec (Decisions section, and update the affected FR/AC).
+- Write answers into the spec with one batch of edits: a line each in Decisions,
+  and the affected FR/AC lines changed in place. Never rewrite the whole file.
+- Gaps found later (while planning) go in as one `[NEEDS CLARIFICATION]` line
+  each; they become FRs and ACs once answered.
   Never leave answers only in chat.
 - While waiting, you may do work that no open question affects (reading code, test
   scaffolding). Do not build anything an open question could change.

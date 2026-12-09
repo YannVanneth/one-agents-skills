@@ -31,3 +31,16 @@ grade	before	Baseline implementer Sonnet	claude-sonnet-5-5	26.4	3	8	4208	125750	
 05	lean-v3	V3 R4 plan quality a	claude-opus-5-5	153.0	12	12	15596	270761	53962	few-turns skill
 05	lean-v3	V3 R4 plan quality b	claude-opus-5-5	185.1	18	18	19630	458182	58308	few-turns skill; cold harness cache on turn 1; 12812 tokens moved write->read
 06	lean-v3	V3 B3 release readiness	claude-opus-5-5	85.2	12	12	9011	243975	42927	few-turns skill
+08	sonnet-skill	SON skill planner cards	claude-sonnet-5-5	40.0	5	10	5060	187475	39662	current skill
+06	sonnet-native	SON native B3	claude-sonnet-5-5	30.7	5	8	4521	129787	32485	cold harness cache on turn 1; 12812 tokens moved write->read
+06	lean-v4	V4 B3 release readiness	claude-opus-5-5	102.5	9	18	11089	402122	46346	current skill
+05	lean-v4	V4 R4 plan quality b	claude-opus-5-5	167.3	19	20	17788	521686	57627	current skill
+06	sonnet-skill	SON skill B3	claude-sonnet-5-5	33.5	7	12	4518	238245	39658	cold harness cache on turn 1; 12812 tokens moved write->read
+05	sonnet-skill	SON skill R4 a	claude-sonnet-5-5	62.8	9	16	7911	368478	48441	before the Not found/Error split in ui-design.md
+05	sonnet-skill	SON skill R4 b	claude-sonnet-5-5	47.9	5	10	5906	194611	44217	cold harness cache on turn 1; 12812 tokens moved write->read
+05	sonnet-skill	SON skill R4 c	claude-sonnet-5-5	97.2	5	10	9598	194765	47817	current skill
+04	sonnet-skill	SON skill S4 write spec	claude-sonnet-5-5	24.0	5	8	2981	137007	35717	current skill
+05	sonnet-native	SON native R4 clean	claude-sonnet-5-5	57.8	4	8	7414	133327	37557	current skill
+05	lean-v4	V4 R4 plan quality a	claude-opus-5-5	117.0	9	14	12546	324897	51075	current skill
+01	sonnet-skill	SON skill R1 late fees	claude-sonnet-5-5	18.5	6	8	2244	139553	36583	current skill
+03	sonnet-skill	SON skill R3 code-first	claude-sonnet-5-5	30.9	7	12	3589	242574	38771	current skill

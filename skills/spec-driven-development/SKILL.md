@@ -30,7 +30,7 @@ or a bugfix that restores behavior the spec already describes (cite the spec AC 
 | 1. Specify | `specs/NNN-name/spec.md` | Every unknown is `[NEEDS CLARIFICATION]`, not guessed |
 | 2. Clarify | Answers written into spec.md | Risky decisions (see below) confirmed by a human |
 | 3. Plan | `plan.md` incl. system design, security, UX | Every plan item traces to a spec requirement |
-| 4. Tasks | `tasks.md` | Every acceptance criterion has a test task, ordered test-first |
+| 4. Tasks | `tasks.md` | Every acceptance criterion is in a test-first task |
 | 5. Implement | Code + tests | Nothing in the diff the spec doesn't cover |
 | 6. Verify | Updated spec status | Every AC has a passing test; spec matches shipped behavior |
 
@@ -39,10 +39,12 @@ costs more than the words in it:
 
 1. First command: read the project files you need **and** the phase's references
    below together, in one command or parallel reads.
-2. Decide everything, then write each file once, complete. Files that don't
+2. Decide everything, then write each file once, complete and within its
+   length budget (output tokens cost 5× input). Files that don't
    depend on each other (plan.md and tasks.md) go out in the same turn as
    parallel writes.
-3. To record answers in an existing file, make all the edits in one turn.
+3. A file you will edit: open it with your file-read tool in step 1 (edit
+   tools often require that), then make all its edits in one turn.
 4. After writing, run one check (tests, or a grep that every AC id appears) and
    edit only what it shows is wrong.
 

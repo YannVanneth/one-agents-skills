@@ -11,8 +11,10 @@ stop and update the spec first.
 - Cite AC ids; never copy spec text into the plan.
 - Code appears only as one-line signatures, field lists and error codes.
 - A section with nothing to decide is one line: `n/a — <why>`.
-- A typical feature plan is 400–900 words. Past ~1,200 you are restating the
-  spec or explaining instead of deciding.
+- Budget: at most 6 bullets per section, plus the tables. The whole plan is
+  400–900 words.
+- Each fact lives in one file: ACs in spec.md, open questions in spec.md, the
+  AC → test map in tasks.md. The plan cites them by id.
 
 ## Template
 
@@ -46,12 +48,13 @@ Threat model table, one row per entry point. Then these lines, all required:
 ## 8. User experience                   ← see ui-design.md (if anyone sees new output)
 
 ## 9. Testing strategy
-`ACn → unit | integration | e2e` per line.
+One line: test levels and tools. The AC → test map is tasks.md.
 
 ## 10. Rollout and rollback
 Flag/dry-run, migration order, how to turn it off, how to undo the migration.
 
-## 11. Risks and open questions
+## 11. Risks
+Risks accepted, one line each. Questions go in spec.md.
 ```
 
 ## Rules

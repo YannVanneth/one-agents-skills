@@ -52,4 +52,4 @@ makes, never open questions or n/a:
 
 A security control a user can observe (e.g. "link expires after 30 days",
 "operators only") becomes an **acceptance criterion in spec.md**, and each control
-gets a test task — including a negative test (the wrong user is refused).
+is in a test-first task — including a negative test (the wrong user is refused).

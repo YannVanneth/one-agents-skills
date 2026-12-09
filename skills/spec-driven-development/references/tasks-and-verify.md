@@ -6,18 +6,18 @@
 # Tasks NNN: <feature name>
 Spec: ./spec.md  Plan: ./plan.md
 
-- [ ] T1 <small, verifiable step> (AC1, plan §3)
-- [ ] T2 Test: AC1 — given/when/then as an automated test (fails first)
-- [ ] T3 Implement AC1 until T2 passes
-- [ ] T4 [P] <task that can run in parallel with T5>
+- [ ] T1 <setup step> (plan §3)
+- [ ] T2 AC1: test first, then code — <given/when/then in ≤ 15 words>
+- [ ] T3 [P] AC2, AC3: test first, then code — <...>
 ...
 - [ ] Tn Verify: every AC has a passing test; spec status → Implemented
 ```
 
 Rules:
 - Each task is small (≲ 1 hour) and names the AC or plan section it serves.
-- Every AC has a **test task before its implementation task**.
-- Security controls and UX states from the plan get their own test tasks, including
+- Every AC is in a task that writes its failing test first, then the code.
+  One line per task; group ACs that touch the same code.
+- Security controls and UX states from the plan are tasks too, including
   negative tests (wrong user refused, invalid input rejected).
 - Order by dependency: data/migrations → core logic → interfaces → UI → ops (alerts,
   flags) → docs. Mark independent tasks `[P]`.

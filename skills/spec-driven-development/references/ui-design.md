@@ -19,7 +19,8 @@ actions, the states table, then the copy.
   | Empty (no data yet) | Explain why it's empty and what to do |
   | Success / normal | |
   | Partial / too much data | Pagination, truncation, search |
-  | Error | Plain-language cause + what to do next; no stack traces |
+  | Not found | The id or record doesn't exist |
+  | Error (data couldn't load: database, network, timeout) | Plain-language cause + what to do next; no stack traces |
   | No permission | |
 - **Actions:** each button/link, what it does, confirmation for destructive actions,
   what happens on double submit.

@@ -1,8 +1,8 @@
 # Delegating Implementation to Another Model (Phases 4–5)
 
 Read this when tasks will be implemented by a different model, agent or session
-than the one that planned them (e.g. plan on a frontier model, implement on a
-cheaper one, from any provider).
+than the one that planned them (e.g. plan on a mid-tier model, implement on a
+small one, from any provider).
 
 ## Cost model: sessions are the expensive part
 

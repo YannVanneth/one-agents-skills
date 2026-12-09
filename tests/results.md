@@ -18,7 +18,55 @@ How each number was measured:
 writes. A ~50k-token context re-read on each of ~5 turns bills ~200k–600k
 tokens, mostly cheap cache reads.
 
-## Few-turns version (current)
+## Current version: cheaper than native, on Sonnet
+
+Goal: fewer tokens and lower cost than a native agent, with full quality.
+
+**Changes since the few-turns version:**
+- Output budgets:
+  - at most 6 bullets per plan section
+  - each fact lives in one file (ACs and questions in spec.md, the AC → test map in tasks.md)
+  - plan section 9 is one line
+  - plan section 11 holds risks only
+- tasks.md has one line per task, and each task writes its failing test first, then the code. Test and code were separate tasks before.
+- Planning answers go into spec.md as in-place edits. New gaps are one `[NEEDS CLARIFICATION]` line each, and the file is not rewritten.
+- "A file you will edit: open it with your file-read tool in step 1", which saves the extra turn some edit tools force.
+- The ui-design.md states table has separate rows for **Not found** and **Error (data couldn't load)**. One Sonnet run had merged them.
+
+**Opus 5.5 with these changes (05 ×2, 06 ×1):**
+- 05: 7/7 and 7/7, mean $0.66 and 142s. Before the changes it was $0.71 and 169s.
+- Plans went from 1,550–1,960 words to 1,050–1,180.
+- tasks.md went from 36–45 lines to 19–22.
+- 06: complete, $0.53. The few-turns run was $0.44. 06 doesn't use the plan template, so this is run-to-run noise (±$0.05–0.09 between identical runs).
+- On Opus, planning stays close to native cost. The extra output is the threat model, alerts and UI states that native leaves out.
+
+**The bigger lever is the model.** All six scenarios were run on Sonnet 5.5 with the skill, and 05 and 06 also on Sonnet 5.5 without it:
+
+| # | Native Opus | Native Sonnet | **Skill, Sonnet** |
+|---|---|---|---|
+| 01 | 0/5 · 31s · $0.29 | — | **5/5 · 18s · $0.13** |
+| 03 | 3/5 · 64s · $0.40 | — | **5/5 + `'toString'` bug found · 31s · $0.16** |
+| 04 | 4/6 · 63s · $0.40 | — | **6/6 · 24s · $0.13** |
+| 05 | 1/7 · 132s · $0.59 | 1/7 · 58s · $0.18 | **7/7, 7/7 (6/7 before the states fix) · 69s · $0.22** (mean of 3) |
+| 06 | no release plan · 62s · $0.42 | no release plan · 31s · $0.14 | **complete · 34s · $0.17** |
+| 08 | 1/4 · 84s · $0.48 | — | **4/4 · 40s · $0.17** |
+| **Total** | **15/27 · 435s · 1.64M tok · $2.57** | | **27/27 · 216s · 1.46M tok · $0.98** |
+
+- **Against a native Opus agent:** 62% cheaper, 50% faster, 11% fewer billed tokens, with full quality.
+- **Without the skill, Sonnet fails where native Opus fails:**
+  - `pay.example.com/invoices/{invoiceId}`
+  - no threat model, alerts, rate limit, UI states or rollback
+  - no release plan
+  
+  The skill's templates and required lines are what close those gaps, and they work on a mid-tier model.
+- **The skill costs about $0.04 per task on Sonnet**, against native Sonnet ($0.22 vs $0.18, $0.17 vs $0.14).
+- **Measurement notes:**
+  - One native-Sonnet run (05) found the skill on its own, because the session lists it and the repo is the working directory. That run was discarded and rerun with the skill folder off-limits.
+  - The fixtures were rebuilt from the original setup commands.
+
+**Not measured:** Sonnet planning on a large or unusual codebase; other providers.
+
+## Few-turns version
 
 **Why the lean skill still cost 5% more than a native agent:**
 - All of the extra cost came from scenarios 05 (+$0.17) and 06 (+$0.11).

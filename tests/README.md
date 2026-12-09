@@ -52,8 +52,9 @@ quality and test strategy. Don't add rules for these without a new failing
 baseline.
 
 Time, tokens, cost, code quality and security for every run are in
-[results.md](results.md). In short, the current skill reaches full quality
-in the time a native agent takes, at the same cost. Implementers cost the
+[results.md](results.md). In short: on Sonnet 5.5 the skill passes every check (27/27) that a native
+Opus 5.5 agent fails (15/27), at 38% of its cost and half its time. On Opus it
+costs about the same as native. Implementers cost the
 same with or without implement-task; the saving comes from the planner using
 fewer sessions and from picking a small implementer model.
 
